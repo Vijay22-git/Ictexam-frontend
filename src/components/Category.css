@@ -1,0 +1,53 @@
+.category-container {
+  text-align: center;
+  padding: 20px;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+}
+
+.category-title {
+  font-size: 30px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.category-form {
+  margin-bottom: 20px;
+}
+
+.category-input {
+  padding: 10px;
+  margin: 5px;
+  font-size: 16px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.category-button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.category-table {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+}
+
+.category-th {
+  padding: 10px;
+  background-color: #333;
+  color: #fff;
+}
+
+.category-td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}

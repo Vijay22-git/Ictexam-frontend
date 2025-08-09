@@ -1,26 +1,11 @@
-function Home() {
-  const styles = {
-    container: {
-      textAlign: "center",
-      padding: "50px",
-      backgroundColor: "#0000FF",
-      height: "100vh",
-    },
-    title: {
-      fontSize: "36px",
-      color: "#333",
-      marginBottom: "20px",
-    },
-    paragraph: {
-      fontSize: "18px",
-      color: "#555",
-    },
-  };
+import React from "react";
+import "./Home.css";
 
+function Home() {
   return (
-    <div style={styles.container}>
-      {/* <Navbar /> */}
-      <h1 style={styles.title}>Welcome to Library</h1>
+    <div className="home-container">
+      <h1 className="home-title">Welcome to Library</h1>
+      <p className="home-subtitle">Explore books, authors, categories, and more.</p>
     </div>
   );
 }

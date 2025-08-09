@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "./Books.css";
 
 function Books() {
   const [books, setBooks] = useState([]);
@@ -60,71 +61,19 @@ function Books() {
         description: formData.description,
         publicationYear: parseInt(formData.publicationYear),
       });
-      fetchBooks(); // Refresh book list after adding
-      setFormData({ aId: "", cId: "", title: "", description: "", publicationYear: "" }); // Reset form
+      fetchBooks();
+      setFormData({ aId: "", cId: "", title: "", description: "", publicationYear: "" });
     } catch (error) {
       console.error("Error adding book", error);
     }
   };
 
-  const styles = {
-    container: {
-      textAlign: "center",
-      padding: "20px",
-      backgroundColor: "#f4f4f4",
-      height: "100vh",
-    },
-    title: {
-      fontSize: "30px",
-      color: "#333",
-      marginBottom: "20px",
-    },
-    form: {
-      marginBottom: "20px",
-    },
-    input: {
-      padding: "10px",
-      margin: "5px",
-      fontSize: "16px",
-      width: "250px",
-    },
-    select: {
-      padding: "10px",
-      margin: "5px",
-      fontSize: "16px",
-      width: "270px",
-    },
-    button: {
-      padding: "10px 20px",
-      backgroundColor: "#007bff",
-      color: "#fff",
-      border: "none",
-      fontSize: "16px",
-      cursor: "pointer",
-    },
-    table: {
-      width: "80%",
-      margin: "auto",
-      borderCollapse: "collapse",
-    },
-    th: {
-      padding: "10px",
-      backgroundColor: "#0000FF",
-      color: "#fff",
-    },
-    td: {
-      padding: "10px",
-      borderBottom: "1px solid #ddd",
-    },
-  };
-
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Manage Books</h1>
+    <div className="books-container">
+      <h1 className="books-title">Manage Books</h1>
 
-      {/* Form to add a book */}
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <select name="aId" value={formData.aId} onChange={handleChange} style={styles.select} required>
+      <form onSubmit={handleSubmit} className="books-form">
+        <select name="aId" value={formData.aId} onChange={handleChange} className="books-select" required>
           <option value="">Select Author</option>
           {authors.map((author) => (
             <option key={author.aId} value={author.aId}>
@@ -133,7 +82,7 @@ function Books() {
           ))}
         </select>
 
-        <select name="cId" value={formData.cId} onChange={handleChange} style={styles.select} required>
+        <select name="cId" value={formData.cId} onChange={handleChange} className="books-select" required>
           <option value="">Select Category</option>
           {categories.map((category) => (
             <option key={category.cId} value={category.cId}>
@@ -142,34 +91,33 @@ function Books() {
           ))}
         </select>
 
-        <input type="text" name="title" placeholder="Book Title" value={formData.title} onChange={handleChange} style={styles.input} required />
-        <input type="text" name="description" placeholder="Book Description" value={formData.description} onChange={handleChange} style={styles.input} required />
-        <input type="number" name="publicationYear" placeholder="Publication Year" value={formData.publicationYear} onChange={handleChange} style={styles.input} required />
+        <input type="text" name="title" placeholder="Book Title" value={formData.title} onChange={handleChange} className="books-input" required />
+        <input type="text" name="description" placeholder="Book Description" value={formData.description} onChange={handleChange} className="books-input" required />
+        <input type="number" name="publicationYear" placeholder="Publication Year" value={formData.publicationYear} onChange={handleChange} className="books-input" required />
 
-        <button type="submit" style={styles.button}>Add Book</button>
+        <button type="submit" className="books-button">Add Book</button>
       </form>
 
-      {/* List of books */}
-      <table style={styles.table}>
+      <table className="books-table">
         <thead>
           <tr>
-            <th style={styles.th}>ID</th>
-            <th style={styles.th}>Title</th>
-            <th style={styles.th}>Description</th>
-            <th style={styles.th}>Publication Year</th>
-            <th style={styles.th}>Author</th>
-            <th style={styles.th}>Category</th>
+            <th className="books-th">ID</th>
+            <th className="books-th">Title</th>
+            <th className="books-th">Description</th>
+            <th className="books-th">Publication Year</th>
+            <th className="books-th">Author</th>
+            <th className="books-th">Category</th>
           </tr>
         </thead>
         <tbody>
           {books.map((book) => (
             <tr key={book.bId}>
-              <td style={styles.td}>{book.bId}</td>
-              <td style={styles.td}>{book.title}</td>
-              <td style={styles.td}>{book.description}</td>
-              <td style={styles.td}>{book.publicationYear}</td>
-              <td style={styles.td}>{book.author.name}</td>
-              <td style={styles.td}>{book.category.name}</td>
+              <td className="books-td">{book.bId}</td>
+              <td className="books-td">{book.title}</td>
+              <td className="books-td">{book.description}</td>
+              <td className="books-td">{book.publicationYear}</td>
+              <td className="books-td">{book.author.name}</td>
+              <td className="books-td">{book.category.name}</td>
             </tr>
           ))}
         </tbody>
